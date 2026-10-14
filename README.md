@@ -58,3 +58,6 @@ memicu render ulang sehingga UI ikut berubah. e.target.value perlu diubah
 dulu ke number karena nilainya selalu bertipe string, sehingga kalau langsung
 dijumlahkan hasilnya menjadi penggabungan string ("10" + "3" = "103"),
 bukan penjumlahan angka (13).
+
+## Refleksi Pertemuan 6
+Efek yang memasang timer atau listener wajib punya cleanup karena pemasangannya terjadi di luar React. Kalau cleanup dilupakan, timer dan listener lama tetap hidup setelah komponen dilepas atau efek jalan ulang. Akibatnya timer menumpuk, `setState` dipanggil pada komponen yang sudah hilang, dan terjadi memory leak. Di development, StrictMode sengaja menjalankan efek dua kali (pasang, cleanup, pasang lagi), sehingga `console.log` di efek muncul dua kali. Dengan begitu efek yang lupa cleanup langsung ketahuan.

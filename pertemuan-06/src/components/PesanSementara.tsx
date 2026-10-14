@@ -5,6 +5,18 @@
 // (timer lama harus dibersihkan). Saat komponen dilepas, timer harus ikut
 // dibersihkan.
 // Lihat SOAL.md untuk kontrak lengkap.
-export function PesanSementara(props: any) {
-  return <p>TODO</p>
+import { useEffect, useState } from 'react'
+
+export function PesanSementara({ pesan, durasi }: { pesan: string; durasi: number }) {
+  const [tampil, setTampil] = useState(true)
+
+  useEffect(() => {
+    setTampil(true) // pesan baru -> tampil lagi
+    const id = setTimeout(() => setTampil(false), durasi)
+    return () => clearTimeout(id) 
+  }, [pesan, durasi])
+
+  return tampil ? <p>{pesan}</p> : null
 }
+
+export default PesanSementara

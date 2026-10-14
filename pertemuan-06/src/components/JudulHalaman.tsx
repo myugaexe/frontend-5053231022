@@ -4,6 +4,14 @@
 // useEffect (bukan di badan komponen), dan pastikan judul tab ikut berubah
 // saat prop judul berubah.
 // Lihat SOAL.md untuk kontrak lengkap.
-export function JudulHalaman(props: any) {
-  return <h1>TODO</h1>
+import { useEffect } from 'react'
+
+export function JudulHalaman({ judul }: { judul: string }) {
+  useEffect(() => {
+    document.title = judul
+  }, [judul])
+
+  return <h1>{judul}</h1>
 }
+
+export default JudulHalaman

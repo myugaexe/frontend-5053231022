@@ -5,6 +5,29 @@
 // Saat komponen dilepas di tengah jalan, timer harus dibersihkan dan
 // onSelesai tidak boleh terpanggil.
 // Lihat SOAL.md untuk kontrak lengkap.
-export function Countdown(props: any) {
-  return <p>TODO</p>
+import { useEffect, useRef, useState } from 'react'
+
+export function Countdown({ detikAwal, onSelesai }: { detikAwal: number; onSelesai: () => void }) {
+  const [sisa, setSisa] = useState(detikAwal)
+
+  const onSelesaiRef = useRef(onSelesai)
+  useEffect(() => {
+    onSelesaiRef.current = onSelesai
+  }, [onSelesai])
+
+  const perluJalan = sisa > 0
+
+  useEffect(() => {
+    if (!perluJalan) return
+    const id = setInterval(() => setSisa((s) => Math.max(0, s - 1)), 1000)
+    return () => clearInterval(id)
+  }, [perluJalan])
+
+  useEffect(() => {
+    if (sisa === 0) onSelesaiRef.current()
+  }, [sisa])
+
+  return <p>Sisa: {sisa}</p>
 }
+
+export default Countdown
