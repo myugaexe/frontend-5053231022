@@ -61,3 +61,6 @@ bukan penjumlahan angka (13).
 
 ## Refleksi Pertemuan 6
 Efek yang memasang timer atau listener wajib punya cleanup karena pemasangannya terjadi di luar React. Kalau cleanup dilupakan, timer dan listener lama tetap hidup setelah komponen dilepas atau efek jalan ulang. Akibatnya timer menumpuk, `setState` dipanggil pada komponen yang sudah hilang, dan terjadi memory leak. Di development, StrictMode sengaja menjalankan efek dua kali (pasang, cleanup, pasang lagi), sehingga `console.log` di efek muncul dua kali. Dengan begitu efek yang lupa cleanup langsung ketahuan.
+
+## Refleksi Pertemuan 9
+Memisahkan fungsi API dari komponen membuat komponen hanya fokus pada state dan tampilan, sedangkan detail HTTP (alamat, header, JSON.stringify) ada di satu tempat sehingga mudah diubah, dipakai ulang oleh banyak komponen, dan di-test/di-mock tanpa menyentuh UI. fetch tidak otomatis melempar error untuk respons 404/500 karena dari sisi jaringan permintaan tetap berhasil: server menjawab, sehingga promise hanya ditolak kalau jaringan gagal. Status HTTP error harus kita periksa sendiri lewat res.ok lalu melempar Error secara manual.
