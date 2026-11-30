@@ -5,6 +5,14 @@
 // - reset(): kembali ke `initial` (bukan selalu 0).
 // Tiap pemanggilan useCounter() punya state SENDIRI. Beri tipe parameter dan
 // return yang tepat — lihat SOAL.md untuk tanda tangan lengkapnya.
-export function useCounter(initial?: any): any {
-  return { count: 0, increment: () => {}, decrement: () => {}, reset: () => {} }
+import { useState } from 'react';
+
+export function useCounter(initial: number = 0) {
+  const [count, setCount] = useState(initial);
+
+  const increment = () => setCount((c) => c + 1);
+  const decrement = () => setCount((c) => c - 1);
+  const reset = () => setCount(initial);
+
+  return { count, increment, decrement, reset };
 }

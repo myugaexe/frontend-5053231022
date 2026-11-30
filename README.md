@@ -64,3 +64,6 @@ Efek yang memasang timer atau listener wajib punya cleanup karena pemasangannya 
 
 ## Refleksi Pertemuan 9
 Memisahkan fungsi API dari komponen membuat komponen hanya fokus pada state dan tampilan, sedangkan detail HTTP (alamat, header, JSON.stringify) ada di satu tempat sehingga mudah diubah, dipakai ulang oleh banyak komponen, dan di-test/di-mock tanpa menyentuh UI. fetch tidak otomatis melempar error untuk respons 404/500 karena dari sisi jaringan permintaan tetap berhasil: server menjawab, sehingga promise hanya ditolak kalau jaringan gagal. Status HTTP error harus kita periksa sendiri lewat res.ok lalu melempar Error secara manual.
+
+## Refleksi Pertemuan 10
+Context sebaiknya dipakai untuk data yang dibutuhkan banyak komponen di level berbeda (tema, user login, bahasa) supaya tidak terjadi props drilling; kalau data hanya dioper satu atau dua tingkat, props biasa lebih sederhana dan eksplisit. Dua komponen yang sama-sama memanggil useFetch tidak berbagi data karena custom hook hanya berbagi logika, bukan state: setiap pemanggilan membuat useState dan useEffect sendiri, sehingga masing-masing melakukan fetch dan menyimpan datanya sendiri.

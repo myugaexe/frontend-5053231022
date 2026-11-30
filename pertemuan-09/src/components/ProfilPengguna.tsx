@@ -8,6 +8,29 @@
 // Isi: "Memuat..." selama loading; kalau error "Terjadi error: {pesan}"; kalau
 // sukses tampilkan name dan email pengguna.
 // Lihat SOAL.md untuk kontrak lengkap.
-export function ProfilPengguna(props: any) {
-  return <section>TODO</section>
+import { useFetch } from '../hooks/useFetch';
+import { useTema } from '../context/TemaContext';
+import type { User } from '../types';
+
+export function ProfilPengguna() {
+  const { data, loading, error } = useFetch<User>(
+    'https://jsonplaceholder.typicode.com/users/1',
+  );
+  const { tema } = useTema();
+
+  const warna =
+    tema === 'terang' ? 'bg-white' : 'bg-slate-900';
+
+  return (
+    <section className={`${warna} p-4 rounded`}>
+      {loading && <p>Memuat...</p>}
+      {error && <p>Terjadi error: {error}</p>}
+      {data && (
+        <div>
+          <h2>{data.name}</h2>
+          <p>{data.email}</p>
+        </div>
+      )}
+    </section>
+  );
 }
