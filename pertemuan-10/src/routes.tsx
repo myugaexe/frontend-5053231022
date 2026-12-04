@@ -15,6 +15,42 @@
 //    bisa dites sendiri dan dipakai ulang di `routes`.
 //
 // Beri tipe RouteObject (impor dari 'react-router-dom') — lihat SOAL.md.
-export const routes: any = []
+import type { RouteObject } from 'react-router-dom'
+import Beranda from './pages/Beranda'
+import Tentang from './pages/Tentang'
+import DaftarProduk from './pages/DaftarProduk'
+import DetailProduk from './pages/DetailProduk'
+import HalamanLogin from './pages/HalamanLogin'
+import Ringkasan from './pages/Ringkasan'
+import DaftarPengguna from './pages/DaftarPengguna'
+import DetailPengguna from './pages/DetailPengguna'
+import RootLayout from './components/RootLayout'
+import ErrorPage from './components/ErrorPage'
+import DashboardLayout from './components/DashboardLayout'
+import ProtectedRoute from './components/ProtectedRoute'
 
-export const dashboardRoute: any = { path: '/dashboard' }
+export const dashboardRoute: RouteObject = {
+  path: '/dashboard',
+  element: <DashboardLayout />,
+  children: [
+    { index: true, element: <Ringkasan /> },
+    { path: 'pengguna', element: <DaftarPengguna /> },
+    { path: 'pengguna/:id', element: <DetailPengguna /> },
+  ],
+}
+
+export const routes: RouteObject[] = [
+  {
+    path: '/',
+    element: <RootLayout />,
+    errorElement: <ErrorPage />,
+    children: [
+      { index: true, element: <Beranda /> },
+      { path: 'tentang', element: <Tentang /> },
+      { path: 'produk', element: <DaftarProduk /> },
+      { path: 'produk/:id', element: <DetailProduk /> },
+      { path: 'login', element: <HalamanLogin /> },
+      { element: <ProtectedRoute />, children: [dashboardRoute] },
+    ],
+  },
+]

@@ -67,3 +67,6 @@ Memisahkan fungsi API dari komponen membuat komponen hanya fokus pada state dan 
 
 ## Refleksi Pertemuan 10
 Context sebaiknya dipakai untuk data yang dibutuhkan banyak komponen di level berbeda (tema, user login, bahasa) supaya tidak terjadi props drilling; kalau data hanya dioper satu atau dua tingkat, props biasa lebih sederhana dan eksplisit. Dua komponen yang sama-sama memanggil useFetch tidak berbagi data karena custom hook hanya berbagi logika, bukan state: setiap pemanggilan membuat useState dan useEffect sendiri, sehingga masing-masing melakukan fetch dan menyimpan datanya sendiri.
+
+## Refleksi Pertemuan 11
+<Navigate /> adalah komponen deklaratif: ia dirender sebagai bagian dari JSX dan langsung mengalihkan halaman saat dirender (cocok untuk redirect berbasis kondisi, seperti di ProtectedRoute). useNavigate() adalah hook yang mengembalikan fungsi imperatif, dipanggil manual di event handler atau efek, misalnya setelah submit form atau tombol "Kembali". Protected route di frontend saja tidak cukup karena seluruh kode JavaScript dikirim ke browser dan bisa dilihat, dimodifikasi, atau dilewati pengguna (misalnya mengubah state, atau memanggil API langsung tanpa membuka halaman). Pembatasan di UI hanya menyembunyikan tampilan; data yang sebenarnya harus diamankan di server lewat autentikasi dan otorisasi pada setiap request API.

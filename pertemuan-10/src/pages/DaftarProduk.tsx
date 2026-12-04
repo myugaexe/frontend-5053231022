@@ -2,6 +2,19 @@
 // produk di `daftarProduk` (dari '../data'); tiap <li> memuat <Link> (dari
 // 'react-router-dom') bertuliskan nama produk yang menuju "/produk/{id}".
 // Lihat SOAL.md untuk kontrak lengkap.
-export function DaftarProduk(props: any) {
-  return <p>TODO</p>
+import { Link } from 'react-router-dom'
+import { daftarProduk } from '../data'
+
+export function DaftarProduk() {
+  return (
+    <ul>
+      {daftarProduk.map((p) => (
+        <li key={p.id}>
+          <Link to={`/produk/${p.id}`}>{p.nama}</Link>
+        </li>
+      ))}
+    </ul>
+  )
 }
+
+export default DaftarProduk
